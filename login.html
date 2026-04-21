@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Log In — JURIS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,300&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    body { background: var(--cream); min-height: 100vh; display: flex; flex-direction: column; }
+    .auth-wrap { flex: 1; display: flex; align-items: center; justify-content: center; padding: 100px 24px 60px; }
+    .auth-card { background: white; border-radius: var(--radius-lg); border: 1px solid var(--border); padding: 48px; width: 100%; max-width: 440px; box-shadow: var(--shadow-md); }
+    .auth-logo { font-family: var(--font-display); font-size: 22px; font-weight: 700; color: var(--ink); margin-bottom: 32px; display: block; }
+    .auth-card h1 { font-family: var(--font-display); font-size: 28px; font-weight: 600; letter-spacing: -0.5px; margin-bottom: 6px; }
+    .auth-card h1 em { color: var(--gold); }
+    .auth-card > p { color: var(--ink-muted); font-size: 15px; margin-bottom: 28px; }
+    .forgot { font-size: 13px; color: var(--ink-muted); text-align: right; display: block; margin-top: -12px; margin-bottom: 20px; }
+    .forgot:hover { color: var(--ink); }
+    .auth-footer { text-align: center; margin-top: 20px; font-size: 14px; color: var(--ink-muted); }
+    .auth-footer a { color: var(--ink); font-weight: 500; text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <nav class="nav">
+    <div class="nav__inner">
+      <a href="index.html" class="nav__logo">JURIS</a>
+      <div class="nav__actions">
+        <a href="signup.html" class="btn btn--primary">Get Started</a>
+      </div>
+    </div>
+  </nav>
+
+  <div class="auth-wrap">
+    <div class="auth-card">
+      <a href="index.html" class="auth-logo">JURIS</a>
+      <h1>Welcome <em>back</em></h1>
+      <p>Log in to access your cases, messages, and appointments.</p>
+      <form onsubmit="handleLogin(event)">
+        <div class="form-group">
+          <label class="form-label">Email or Phone</label>
+          <input type="text" class="form-input" placeholder="chidi@email.com or 08012345678" required />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Password</label>
+          <input type="password" class="form-input" placeholder="Your password" required />
+        </div>
+        <a href="#" class="forgot">Forgot password?</a>
+        <button type="submit" class="btn btn--primary btn--full btn--lg">Log In →</button>
+      </form>
+      <div class="auth-footer" style="margin-top:24px">
+        Don't have an account? <a href="signup.html">Sign up free</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+  <script src="js/main.js"></script>
+  <script>
+    function handleLogin(e) {
+      e.preventDefault();
+      const t = document.getElementById('toast');
+      t.textContent = '✓ Logged in successfully!';
+      t.className = 'toast toast--success show';
+      setTimeout(() => { window.location.href = 'lawyers.html'; }, 1500);
+    }
+  </script>
+</body>
+</html>

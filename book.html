@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Book Appointment — JURIS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,300&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    body { background: var(--cream); }
+    .book-wrap { max-width: 900px; margin: 0 auto; padding: 110px 24px 80px; }
+    .book-wrap h1 { font-family: var(--font-display); font-size: clamp(32px,5vw,52px); font-weight: 600; letter-spacing: -1px; margin-bottom: 8px; }
+    .book-wrap h1 em { color: var(--gold); }
+    .book-wrap > p { color: var(--ink-muted); font-size: 17px; margin-bottom: 40px; }
+    .book-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
+    .book-panel { background: white; border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 32px; }
+    .book-panel h2 { font-size: 18px; font-weight: 600; margin-bottom: 24px; display: flex; align-items: center; gap: 10px; }
+    .cal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+    .cal-month { font-size: 16px; font-weight: 600; }
+    .cal-nav { background: none; border: 1.5px solid var(--border); border-radius: 50%; width: 32px; height: 32px; cursor: pointer; font-size: 14px; display: flex; align-items: center; justify-content: center; transition: all 0.2s; }
+    .cal-nav:hover { background: var(--ink); color: white; border-color: var(--ink); }
+    .cal-grid { display: grid; grid-template-columns: repeat(7,1fr); gap: 4px; }
+    .cal-day-label { text-align: center; font-size: 11px; font-weight: 600; color: var(--ink-muted); text-transform: uppercase; padding: 6px 0; }
+    .cal-day { text-align: center; padding: 8px 4px; border-radius: 8px; font-size: 14px; cursor: pointer; transition: all 0.2s; border: 1.5px solid transparent; }
+    .cal-day:hover:not(.disabled):not(.empty) { background: var(--cream); border-color: var(--ink); }
+    .cal-day.selected { background: var(--ink); color: white; font-weight: 600; }
+    .cal-day.today { color: var(--gold); font-weight: 600; }
+    .cal-day.disabled { color: #d1d5db; cursor: not-allowed; }
+    .cal-day.empty { cursor: default; }
+    .time-slots { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 24px; }
+    .time-slot { padding: 12px; border: 1.5px solid var(--border); border-radius: var(--radius-sm); text-align: center; cursor: pointer; transition: all 0.2s; font-size: 14px; background: white; }
+    .time-slot:hover:not(.taken) { border-color: var(--ink); background: var(--cream); }
+    .time-slot.selected { background: var(--ink); color: white; border-color: var(--ink); font-weight: 500; }
+    .time-slot.taken { background: #f9fafb; color: #d1d5db; cursor: not-allowed; text-decoration: line-through; }
+    .meeting-types { display: flex; flex-direction: column; gap: 10px; margin-bottom: 24px; }
+    .meeting-type { border: 1.5px solid var(--border); border-radius: var(--radius-sm); padding: 14px 18px; cursor: pointer; display: flex; align-items: center; gap: 14px; transition: all 0.2s; background: white; }
+    .meeting-type:hover { border-color: var(--ink); }
+    .meeting-type.selected { border-color: var(--ink); background: var(--cream); }
+    .mt-icon { font-size: 22px; }
+    .mt-label { font-size: 15px; font-weight: 500; }
+    .mt-sub { font-size: 12px; color: var(--ink-muted); }
+    .booking-summary { background: var(--cream); border-radius: var(--radius-md); padding: 20px; margin-bottom: 20px; }
+    .bs-row { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid var(--border); font-size: 14px; }
+    .bs-row:last-child { border-bottom: none; font-weight: 600; font-size: 15px; }
+    .bs-row .k { color: var(--ink-muted); }
+    .confirm-state { text-align: center; padding: 20px 0; }
+    .confirm-icon { font-size: 52px; margin-bottom: 16px; }
+    .confirm-state h2 { font-family: var(--font-display); font-size: 26px; font-weight: 600; margin-bottom: 8px; }
+    .confirm-state p { color: var(--ink-muted); margin-bottom: 24px; }
+    @media (max-width: 680px) {
+      .book-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="nav" id="navbar">
+    <div class="nav__inner">
+      <a href="index.html" class="nav__logo">JURIS</a>
+      <ul class="nav__links">
+        <li><a href="intake.html">Get Help</a></li>
+        <li><a href="lawyers.html">Find a Lawyer</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+      <div class="nav__actions">
+        <a href="login.html" class="btn btn--ghost">Log In</a>
+        <a href="signup.html" class="btn btn--primary">Get Started</a>
+      </div>
+      <button class="nav__burger" id="burgerBtn"><span></span><span></span><span></span></button>
+    </div>
+    <div class="nav__mobile" id="mobileMenu">
+      <a href="intake.html">Get Help</a><a href="lawyers.html">Find a Lawyer</a>
+    </div>
+  </nav>
+
+  <div class="book-wrap">
+    <h1>Book an <em>Appointment</em></h1>
+    <p>Select a date, time, and meeting type. Your lawyer will confirm within 2 hours.</p>
+
+    <div id="bookingFlow">
+      <div class="book-grid">
+        <!-- LEFT: Calendar + Time -->
+        <div>
+          <div class="book-panel" style="margin-bottom:24px">
+            <h2>📅 Pick a Date</h2>
+            <div class="cal-header">
+              <button class="cal-nav" onclick="prevMonth()">‹</button>
+              <span class="cal-month" id="calMonth"></span>
+              <button class="cal-nav" onclick="nextMonth()">›</button>
+            </div>
+            <div class="cal-grid" id="calGrid"></div>
+          </div>
+          <div class="book-panel">
+            <h2>🕐 Pick a Time</h2>
+            <div class="time-slots" id="timeSlots"></div>
+            <p style="font-size:12px;color:var(--ink-muted)">All times shown in WAT (West Africa Time). Taken slots are unavailable.</p>
+          </div>
+        </div>
+
+        <!-- RIGHT: Type + Summary + Confirm -->
+        <div>
+          <div class="book-panel" style="margin-bottom:24px">
+            <h2>💬 Meeting Type</h2>
+            <div class="meeting-types">
+              <button class="meeting-type selected" data-type="Video Call" data-price="0" onclick="selectMeetingType(this)">
+                <span class="mt-icon">📹</span>
+                <div><div class="mt-label">Video Call</div><div class="mt-sub">Google Meet or Zoom link sent after booking</div></div>
+              </button>
+              <button class="meeting-type" data-type="Phone Call" data-price="0" onclick="selectMeetingType(this)">
+                <span class="mt-icon">📞</span>
+                <div><div class="mt-label">Phone Call</div><div class="mt-sub">Lawyer calls you at your registered number</div></div>
+              </button>
+              <button class="meeting-type" data-type="In-Person" data-price="2500" onclick="selectMeetingType(this)">
+                <span class="mt-icon">🏛️</span>
+                <div><div class="mt-label">In-Person Visit</div><div class="mt-sub">At lawyer's office — ₦2,500 booking fee applies</div></div>
+              </button>
+            </div>
+          </div>
+
+          <div class="book-panel">
+            <h2>📋 Your Booking</h2>
+            <div class="booking-summary" id="bookingSummary">
+              <div class="bs-row"><span class="k">Lawyer</span><span>Amaka Chukwu</span></div>
+              <div class="bs-row"><span class="k">Date</span><span id="sumDate">Select a date</span></div>
+              <div class="bs-row"><span class="k">Time</span><span id="sumTime">Select a time</span></div>
+              <div class="bs-row"><span class="k">Meeting</span><span id="sumType">Video Call</span></div>
+              <div class="bs-row"><span class="k">Session Fee</span><span>₦12,000</span></div>
+              <div class="bs-row"><span class="k">Booking Fee</span><span id="sumBooking">—</span></div>
+              <div class="bs-row"><span class="k">Total</span><span id="sumTotal">₦12,000</span></div>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Note for the lawyer (optional)</label>
+              <textarea class="form-input" id="bookingNote" rows="3" placeholder="e.g. I need help with a property title dispute in Lagos Island..."></textarea>
+            </div>
+            <button class="btn btn--primary btn--full btn--lg" onclick="confirmBooking()" id="confirmBtn">Confirm & Pay →</button>
+            <p style="font-size:12px;color:var(--ink-muted);margin-top:10px;text-align:center">Payments held in escrow. Released to lawyer after your session.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CONFIRMED STATE -->
+    <div id="confirmedState" style="display:none">
+      <div class="book-panel" style="max-width:520px;margin:0 auto">
+        <div class="confirm-state">
+          <div class="confirm-icon">🎉</div>
+          <h2>Booking Confirmed!</h2>
+          <p>Your appointment with <strong>Amaka Chukwu</strong> has been confirmed. You'll receive a confirmation SMS and email shortly.</p>
+          <div class="booking-summary" id="finalSummary"></div>
+          <a href="lawyers.html" class="btn btn--outline btn--full" style="margin-bottom:10px">View More Lawyers</a>
+          <a href="index.html" class="btn btn--primary btn--full">Back to Home</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+  <script src="js/main.js"></script>
+  <script>
+    let selectedDate = null;
+    let selectedTime = null;
+    let selectedMeetingType = 'Video Call';
+    let bookingFee = 0;
+    let viewYear, viewMonth;
+
+    const TIMES = ['9:00 AM','10:00 AM','11:00 AM','12:00 PM','2:00 PM','3:00 PM','4:00 PM','5:00 PM'];
+    const TAKEN = ['10:00 AM','2:00 PM'];
+    const MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+    const DAYS = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+
+    function init() {
+      const now = new Date();
+      viewYear = now.getFullYear(); viewMonth = now.getMonth();
+      renderCal(); renderTimes();
+    }
+
+    function renderCal() {
+      document.getElementById('calMonth').textContent = `${MONTHS[viewMonth]} ${viewYear}`;
+      const first = new Date(viewYear, viewMonth, 1).getDay();
+      const days = new Date(viewYear, viewMonth + 1, 0).getDate();
+      const now = new Date(); const todayY = now.getFullYear(), todayM = now.getMonth(), todayD = now.getDate();
+      let html = DAYS.map(d => `<div class="cal-day-label">${d}</div>`).join('');
+      for (let i = 0; i < first; i++) html += `<div class="cal-day empty"></div>`;
+      for (let d = 1; d <= days; d++) {
+        const isPast = (viewYear < todayY) || (viewYear === todayY && viewMonth < todayM) || (viewYear === todayY && viewMonth === todayM && d < todayD);
+        const isToday = viewYear === todayY && viewMonth === todayM && d === todayD;
+        const isSel = selectedDate && selectedDate.getDate() === d && selectedDate.getMonth() === viewMonth && selectedDate.getFullYear() === viewYear;
+        const isWeekend = new Date(viewYear, viewMonth, d).getDay() === 0 || new Date(viewYear, viewMonth, d).getDay() === 6;
+        let cls = 'cal-day';
+        if (isPast || isWeekend) cls += ' disabled';
+        if (isToday) cls += ' today';
+        if (isSel) cls += ' selected';
+        const click = (isPast || isWeekend) ? '' : `onclick="selectDate(${viewYear},${viewMonth},${d})"`;
+        html += `<div class="${cls}" ${click}>${d}</div>`;
+      }
+      document.getElementById('calGrid').innerHTML = html;
+    }
+
+    function selectDate(y, m, d) {
+      selectedDate = new Date(y, m, d);
+      const str = selectedDate.toLocaleDateString('en-NG', { weekday:'long', day:'numeric', month:'long', year:'numeric' });
+      document.getElementById('sumDate').textContent = str;
+      renderCal();
+    }
+
+    function prevMonth() { viewMonth--; if (viewMonth < 0) { viewMonth = 11; viewYear--; } renderCal(); }
+    function nextMonth() { viewMonth++; if (viewMonth > 11) { viewMonth = 0; viewYear++; } renderCal(); }
+
+    function renderTimes() {
+      document.getElementById('timeSlots').innerHTML = TIMES.map(t => {
+        const taken = TAKEN.includes(t);
+        return `<button class="time-slot ${taken ? 'taken' : ''}" onclick="${taken ? '' : `selectTime('${t}')`}">${t}${taken ? ' (Taken)' : ''}</button>`;
+      }).join('');
+    }
+
+    function selectTime(t) {
+      selectedTime = t;
+      document.querySelectorAll('.time-slot').forEach(s => s.classList.remove('selected'));
+      event.target.classList.add('selected');
+      document.getElementById('sumTime').textContent = t;
+    }
+
+    function selectMeetingType(el) {
+      document.querySelectorAll('.meeting-type').forEach(m => m.classList.remove('selected'));
+      el.classList.add('selected');
+      selectedMeetingType = el.dataset.type;
+      bookingFee = parseInt(el.dataset.price);
+      document.getElementById('sumType').textContent = selectedMeetingType;
+      document.getElementById('sumBooking').textContent = bookingFee > 0 ? `₦${bookingFee.toLocaleString()}` : '—';
+      document.getElementById('sumTotal').textContent = `₦${(12000 + bookingFee).toLocaleString()}`;
+    }
+
+    function confirmBooking() {
+      if (!selectedDate) { showToast('Please select a date', 'error'); return; }
+      if (!selectedTime) { showToast('Please select a time slot', 'error'); return; }
+      const dateStr = selectedDate.toLocaleDateString('en-NG', { weekday:'long', day:'numeric', month:'long' });
+      document.getElementById('finalSummary').innerHTML = `
+        <div class="bs-row"><span class="k">Lawyer</span><span>Amaka Chukwu</span></div>
+        <div class="bs-row"><span class="k">Date</span><span>${dateStr}</span></div>
+        <div class="bs-row"><span class="k">Time</span><span>${selectedTime} WAT</span></div>
+        <div class="bs-row"><span class="k">Meeting</span><span>${selectedMeetingType}</span></div>
+        <div class="bs-row"><span class="k">Total Paid</span><span>₦${(12000+bookingFee).toLocaleString()}</span></div>
+        <div class="bs-row"><span class="k">Reference</span><span>JRS-${Math.random().toString(36).substr(2,8).toUpperCase()}</span></div>
+      `;
+      document.getElementById('bookingFlow').style.display = 'none';
+      document.getElementById('confirmedState').style.display = 'block';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function showToast(msg, type) {
+      const t = document.getElementById('toast');
+      t.textContent = msg; t.className = `toast toast--${type} show`;
+      setTimeout(() => t.classList.remove('show'), 3000);
+    }
+
+    init();
+  </script>
+</body>
+</html>

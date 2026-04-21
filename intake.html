@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Get Legal Help — JURIS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,300&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    body { background: var(--cream); }
+    .intake-wrap { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 100px 24px 60px; }
+    .intake-card { background: white; border-radius: var(--radius-lg); border: 1px solid var(--border); padding: 48px; width: 100%; max-width: 600px; box-shadow: var(--shadow-md); }
+    .intake-logo { font-family: var(--font-display); font-size: 20px; font-weight: 700; color: var(--ink); margin-bottom: 36px; display: block; }
+    .progress-bar { height: 4px; background: #f3f4f6; border-radius: 2px; margin-bottom: 40px; overflow: hidden; }
+    .progress-fill { height: 100%; background: var(--ink); border-radius: 2px; transition: width 0.4s ease; }
+    .step-indicator { font-size: 12px; color: var(--ink-muted); margin-bottom: 8px; }
+    .intake-step { display: none; }
+    .intake-step.active { display: block; }
+    .intake-step h2 { font-family: var(--font-display); font-size: 28px; font-weight: 600; letter-spacing: -0.5px; margin-bottom: 8px; }
+    .intake-step p { color: var(--ink-muted); font-size: 15px; margin-bottom: 28px; }
+    .category-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 28px; }
+    .cat-option { border: 1.5px solid var(--border); border-radius: var(--radius-md); padding: 20px 18px; cursor: pointer; transition: all 0.2s; text-align: left; background: white; display: flex; align-items: center; gap: 14px; }
+    .cat-option:hover { border-color: var(--ink); background: var(--cream); }
+    .cat-option.selected { border-color: var(--ink); background: var(--ink); color: white; }
+    .cat-option.selected .cat-label { color: white; }
+    .cat-option.selected .cat-sub { color: rgba(255,255,255,0.6); }
+    .cat-emoji { font-size: 24px; }
+    .cat-label { font-size: 14px; font-weight: 500; color: var(--ink); display: block; }
+    .cat-sub { font-size: 12px; color: var(--ink-muted); display: block; margin-top: 2px; }
+    .intake-nav { display: flex; justify-content: space-between; align-items: center; margin-top: 32px; padding-top: 24px; border-top: 1px solid var(--border); }
+    .btn--back { background: none; border: none; color: var(--ink-muted); font-size: 14px; cursor: pointer; padding: 8px 0; }
+    .btn--back:hover { color: var(--ink); }
+    .urgency-options { display: flex; flex-direction: column; gap: 10px; margin-bottom: 28px; }
+    .urgency-opt { border: 1.5px solid var(--border); border-radius: var(--radius-sm); padding: 16px 20px; cursor: pointer; transition: all 0.2s; display: flex; align-items: center; gap: 14px; background: white; }
+    .urgency-opt:hover { border-color: var(--ink); }
+    .urgency-opt.selected { border-color: var(--ink); background: var(--cream); }
+    .urgency-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+    .urgency-opt .label { font-size: 15px; font-weight: 500; }
+    .urgency-opt .sublabel { font-size: 13px; color: var(--ink-muted); }
+    .summary-box { background: var(--cream); border-radius: var(--radius-md); padding: 24px; margin-bottom: 24px; }
+    .summary-row { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--border); }
+    .summary-row:last-child { border-bottom: none; }
+    .summary-row .key { font-size: 13px; color: var(--ink-muted); }
+    .summary-row .val { font-size: 14px; font-weight: 500; }
+    .success-state { text-align: center; padding: 20px 0; }
+    .success-icon { font-size: 56px; margin-bottom: 16px; }
+    .success-state h2 { font-family: var(--font-display); font-size: 28px; font-weight: 600; margin-bottom: 10px; }
+    .success-state p { color: var(--ink-muted); margin-bottom: 28px; }
+  </style>
+</head>
+<body>
+
+  <div class="intake-wrap">
+    <div class="intake-card">
+      <a href="index.html" class="intake-logo">JURIS</a>
+
+      <div class="progress-bar"><div class="progress-fill" id="progressFill" style="width:20%"></div></div>
+      <div class="step-indicator" id="stepIndicator">Step 1 of 5</div>
+
+      <!-- Step 1: Category -->
+      <div class="intake-step active" id="step1">
+        <h2>What type of legal issue do you have?</h2>
+        <p>Select the category that best describes your situation.</p>
+        <div class="category-grid">
+          <button class="cat-option" data-value="Property & Land" onclick="selectCat(this)"><span class="cat-emoji">🏠</span><span><span class="cat-label">Property & Land</span><span class="cat-sub">Title, tenancy, disputes</span></span></button>
+          <button class="cat-option" data-value="Business & Corporate" onclick="selectCat(this)"><span class="cat-emoji">💼</span><span><span class="cat-label">Business & Corporate</span><span class="cat-sub">CAC, contracts, disputes</span></span></button>
+          <button class="cat-option" data-value="Family Law" onclick="selectCat(this)"><span class="cat-emoji">👨‍👩‍👧</span><span><span class="cat-label">Family Law</span><span class="cat-sub">Divorce, custody, wills</span></span></button>
+          <button class="cat-option" data-value="Criminal Defence" onclick="selectCat(this)"><span class="cat-emoji">🔒</span><span><span class="cat-label">Criminal Defence</span><span class="cat-sub">Police, bail, charges</span></span></button>
+          <button class="cat-option" data-value="Documents" onclick="selectCat(this)"><span class="cat-emoji">📄</span><span><span class="cat-label">Documents</span><span class="cat-sub">Affidavits, agreements</span></span></button>
+          <button class="cat-option" data-value="Debt & Disputes" onclick="selectCat(this)"><span class="cat-emoji">🤝</span><span><span class="cat-label">Debt & Disputes</span><span class="cat-sub">Recovery, mediation</span></span></button>
+        </div>
+        <div class="intake-nav">
+          <span></span>
+          <button class="btn btn--primary" onclick="nextStep()" id="next1" disabled>Continue →</button>
+        </div>
+      </div>
+
+      <!-- Step 2: Describe -->
+      <div class="intake-step" id="step2">
+        <h2>Describe your situation</h2>
+        <p>The more detail you give, the better we can match you with the right lawyer.</p>
+        <div class="form-group">
+          <label class="form-label">Brief description of your issue *</label>
+          <textarea class="form-input" id="issueDesc" rows="5" placeholder="e.g. My landlord is trying to evict me without proper notice. We had a 2-year tenancy agreement that expires in March 2026..."></textarea>
+          <div class="form-error">Please describe your issue</div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Your location (State)</label>
+          <select class="form-input" id="userState">
+            <option value="">Select your state</option>
+            <option>Abia</option><option>Abuja (FCT)</option><option>Adamawa</option><option>Akwa Ibom</option><option>Anambra</option><option>Bauchi</option><option>Bayelsa</option><option>Benue</option><option>Borno</option><option>Cross River</option><option>Delta</option><option>Ebonyi</option><option>Edo</option><option>Ekiti</option><option>Enugu</option><option>Gombe</option><option>Imo</option><option>Jigawa</option><option>Kaduna</option><option>Kano</option><option>Katsina</option><option>Kebbi</option><option>Kogi</option><option>Kwara</option><option selected>Lagos</option><option>Nasarawa</option><option>Niger</option><option>Ogun</option><option>Ondo</option><option>Osun</option><option>Oyo</option><option>Plateau</option><option>Rivers</option><option>Sokoto</option><option>Taraba</option><option>Yobe</option><option>Zamfara</option>
+          </select>
+        </div>
+        <div class="intake-nav">
+          <button class="btn--back" onclick="prevStep()">← Back</button>
+          <button class="btn btn--primary" onclick="nextStep2()">Continue →</button>
+        </div>
+      </div>
+
+      <!-- Step 3: Urgency -->
+      <div class="intake-step" id="step3">
+        <h2>How urgent is this?</h2>
+        <p>This helps us prioritise and match you with available lawyers.</p>
+        <div class="urgency-options">
+          <button class="urgency-opt" data-value="Emergency" onclick="selectUrgency(this)">
+            <div class="urgency-dot" style="background:#dc2626"></div>
+            <div><div class="label">Emergency — I need help now</div><div class="sublabel">Police situation, court date tomorrow, immediate threat</div></div>
+          </button>
+          <button class="urgency-opt" data-value="This week" onclick="selectUrgency(this)">
+            <div class="urgency-dot" style="background:#f59e0b"></div>
+            <div><div class="label">Urgent — within this week</div><div class="sublabel">Deadline approaching, time-sensitive matter</div></div>
+          </button>
+          <button class="urgency-opt" data-value="This month" onclick="selectUrgency(this)">
+            <div class="urgency-dot" style="background:#1a6b4a"></div>
+            <div><div class="label">Soon — within the month</div><div class="sublabel">Planning ahead, no immediate deadline</div></div>
+          </button>
+          <button class="urgency-opt" data-value="No rush" onclick="selectUrgency(this)">
+            <div class="urgency-dot" style="background:#9ca3af"></div>
+            <div><div class="label">No rush — just exploring</div><div class="sublabel">Seeking advice, planning for the future</div></div>
+          </button>
+        </div>
+        <div class="intake-nav">
+          <button class="btn--back" onclick="prevStep()">← Back</button>
+          <button class="btn btn--primary" onclick="nextStep()" id="next3" disabled>Continue →</button>
+        </div>
+      </div>
+
+      <!-- Step 4: Contact -->
+      <div class="intake-step" id="step4">
+        <h2>How do we reach you?</h2>
+        <p>Create your account or log in to receive your lawyer matches.</p>
+        <div class="form-group">
+          <label class="form-label">Full Name *</label>
+          <input type="text" class="form-input" id="userName" placeholder="e.g. Chidi Okeke" />
+          <div class="form-error">Please enter your name</div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Phone Number *</label>
+          <input type="tel" class="form-input" id="userPhone" placeholder="e.g. 08012345678" />
+          <div class="form-error">Please enter a valid phone number</div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Email Address *</label>
+          <input type="email" class="form-input" id="userEmail" placeholder="e.g. chidi@email.com" />
+          <div class="form-error">Please enter a valid email</div>
+        </div>
+        <div class="intake-nav">
+          <button class="btn--back" onclick="prevStep()">← Back</button>
+          <button class="btn btn--primary" onclick="submitIntake()">Find My Lawyer →</button>
+        </div>
+      </div>
+
+      <!-- Step 5: Success -->
+      <div class="intake-step" id="step5">
+        <div class="success-state">
+          <div class="success-icon">✅</div>
+          <h2>We're finding your matches!</h2>
+          <p>Based on your issue, we're matching you with verified lawyers who specialise in <strong id="successCategory"></strong> in <strong id="successState"></strong>.</p>
+          <div class="summary-box" id="summaryBox"></div>
+          <a href="lawyers.html" class="btn btn--primary btn--lg btn--full">View Matched Lawyers →</a>
+          <p style="font-size:13px;color:var(--ink-muted);margin-top:16px;">You'll also receive matches via SMS and email within 5 minutes.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <script>
+    let currentStep = 1;
+    const totalSteps = 5;
+    const intakeData = {};
+
+    function updateProgress() {
+      const pct = (currentStep / totalSteps) * 100;
+      document.getElementById('progressFill').style.width = pct + '%';
+      document.getElementById('stepIndicator').textContent = `Step ${currentStep} of ${totalSteps - 1}`;
+    }
+
+    function showStep(n) {
+      document.querySelectorAll('.intake-step').forEach(s => s.classList.remove('active'));
+      document.getElementById('step' + n).classList.add('active');
+      currentStep = n;
+      updateProgress();
+    }
+
+    function nextStep() { showStep(currentStep + 1); }
+    function prevStep() { showStep(currentStep - 1); }
+
+    function selectCat(el) {
+      document.querySelectorAll('.cat-option').forEach(b => b.classList.remove('selected'));
+      el.classList.add('selected');
+      intakeData.category = el.dataset.value;
+      document.getElementById('next1').disabled = false;
+    }
+
+    function selectUrgency(el) {
+      document.querySelectorAll('.urgency-opt').forEach(b => b.classList.remove('selected'));
+      el.classList.add('selected');
+      intakeData.urgency = el.dataset.value;
+      document.getElementById('next3').disabled = false;
+    }
+
+    function nextStep2() {
+      const desc = document.getElementById('issueDesc').value.trim();
+      if (!desc || desc.length < 20) {
+        document.getElementById('issueDesc').closest('.form-group').classList.add('has-error');
+        return;
+      }
+      document.getElementById('issueDesc').closest('.form-group').classList.remove('has-error');
+      intakeData.description = desc;
+      intakeData.state = document.getElementById('userState').value || 'Not specified';
+      showStep(3);
+    }
+
+    function submitIntake() {
+      const name = document.getElementById('userName').value.trim();
+      const phone = document.getElementById('userPhone').value.trim();
+      const email = document.getElementById('userEmail').value.trim();
+      let ok = true;
+      if (!name) { document.getElementById('userName').closest('.form-group').classList.add('has-error'); ok = false; }
+      else document.getElementById('userName').closest('.form-group').classList.remove('has-error');
+      if (!phone || phone.length < 8) { document.getElementById('userPhone').closest('.form-group').classList.add('has-error'); ok = false; }
+      else document.getElementById('userPhone').closest('.form-group').classList.remove('has-error');
+      if (!email || !email.includes('@')) { document.getElementById('userEmail').closest('.form-group').classList.add('has-error'); ok = false; }
+      else document.getElementById('userEmail').closest('.form-group').classList.remove('has-error');
+      if (!ok) return;
+      intakeData.name = name; intakeData.phone = phone; intakeData.email = email;
+      document.getElementById('successCategory').textContent = intakeData.category;
+      document.getElementById('successState').textContent = intakeData.state;
+      document.getElementById('summaryBox').innerHTML = `
+        <div class="summary-row"><span class="key">Issue Type</span><span class="val">${intakeData.category}</span></div>
+        <div class="summary-row"><span class="key">Urgency</span><span class="val">${intakeData.urgency}</span></div>
+        <div class="summary-row"><span class="key">Location</span><span class="val">${intakeData.state}</span></div>
+        <div class="summary-row"><span class="key">Contact</span><span class="val">${intakeData.phone}</span></div>
+      `;
+      showStep(5);
+      document.getElementById('stepIndicator').textContent = 'Completed!';
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Find a Lawyer — JURIS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,300&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    .lawyers-layout { display: grid; grid-template-columns: 280px 1fr; gap: 32px; padding: 40px 0 80px; align-items: start; }
+    .filter-panel { background: white; border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 28px; position: sticky; top: 88px; }
+    .filter-panel h3 { font-size: 15px; font-weight: 600; margin-bottom: 20px; }
+    .filter-section { margin-bottom: 24px; padding-bottom: 24px; border-bottom: 1px solid var(--border); }
+    .filter-section:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+    .filter-section label { display: block; font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; color: var(--ink-muted); margin-bottom: 12px; }
+    .filter-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+    .chip { padding: 6px 14px; border-radius: 100px; border: 1.5px solid var(--border); font-size: 13px; cursor: pointer; transition: all 0.2s; background: white; color: var(--ink-soft); }
+    .chip:hover { border-color: var(--ink); color: var(--ink); }
+    .chip.active { background: var(--ink); color: white; border-color: var(--ink); }
+    .price-range { display: flex; align-items: center; gap: 10px; }
+    .price-range input { width: 80px; padding: 8px 10px; border: 1.5px solid var(--border); border-radius: var(--radius-sm); font-size: 14px; outline: none; }
+    .price-range input:focus { border-color: var(--ink); }
+    .price-range span { color: var(--ink-muted); font-size: 13px; }
+    .lawyers-main {}
+    .lawyers-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 24px; gap: 16px; flex-wrap: wrap; }
+    .search-bar { flex: 1; position: relative; min-width: 200px; }
+    .search-bar input { width: 100%; padding: 11px 16px 11px 42px; border: 1.5px solid var(--border); border-radius: 100px; font-size: 14px; outline: none; transition: border-color 0.2s; }
+    .search-bar input:focus { border-color: var(--ink); }
+    .search-bar::before { content: '🔍'; position: absolute; left: 14px; top: 50%; transform: translateY(-50%); font-size: 14px; }
+    .lawyers-count { font-size: 14px; color: var(--ink-muted); white-space: nowrap; }
+    .lawyers-grid { display: grid; gap: 20px; }
+    .lawyer-card { background: white; border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 24px; display: flex; gap: 20px; transition: all 0.25s; }
+    .lawyer-card:hover { box-shadow: var(--shadow-md); transform: translateY(-2px); border-color: rgba(0,0,0,0.15); }
+    .lc__avatar { width: 64px; height: 64px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 20px; font-weight: 600; flex-shrink: 0; color: var(--ink); }
+    .lc__body { flex: 1; min-width: 0; }
+    .lc__top { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 6px; }
+    .lc__name { font-size: 18px; font-weight: 600; font-family: var(--font-display); }
+    .lc__price { font-family: var(--font-display); font-size: 18px; font-weight: 600; color: var(--ink); white-space: nowrap; }
+    .lc__price small { font-family: var(--font-body); font-size: 12px; font-weight: 400; color: var(--ink-muted); }
+    .lc__spec { font-size: 14px; color: var(--ink-muted); margin-bottom: 10px; }
+    .lc__meta { display: flex; align-items: center; gap: 16px; margin-bottom: 12px; flex-wrap: wrap; }
+    .lc__rating { font-size: 13px; color: var(--gold); font-weight: 500; }
+    .lc__rating span { color: var(--ink-muted); font-weight: 400; }
+    .lc__detail { font-size: 13px; color: var(--ink-muted); }
+    .lc__tags { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
+    .lc__tag { font-size: 12px; background: var(--cream); color: var(--ink-soft); padding: 4px 12px; border-radius: 100px; border: 1px solid var(--border); }
+    .lc__actions { display: flex; gap: 10px; }
+    .lc__bio { font-size: 14px; color: var(--ink-muted); line-height: 1.6; margin-bottom: 14px; }
+    .no-results { text-align: center; padding: 60px 20px; color: var(--ink-muted); }
+    .no-results p { font-size: 16px; margin-top: 10px; }
+
+    @media (max-width: 860px) {
+      .lawyers-layout { grid-template-columns: 1fr; }
+      .filter-panel { position: static; }
+    }
+    @media (max-width: 560px) {
+      .lawyer-card { flex-direction: column; }
+      .lc__top { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="nav" id="navbar">
+    <div class="nav__inner">
+      <a href="index.html" class="nav__logo">JURIS</a>
+      <ul class="nav__links">
+        <li><a href="intake.html">Get Help</a></li>
+        <li><a href="lawyers.html" class="active">Find a Lawyer</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+      <div class="nav__actions">
+        <a href="login.html" class="btn btn--ghost">Log In</a>
+        <a href="signup.html" class="btn btn--primary">Get Started</a>
+      </div>
+      <button class="nav__burger" id="burgerBtn"><span></span><span></span><span></span></button>
+    </div>
+    <div class="nav__mobile" id="mobileMenu">
+      <a href="intake.html">Get Help</a><a href="lawyers.html">Find a Lawyer</a><a href="services.html">Services</a><a href="contact.html">Contact</a>
+    </div>
+  </nav>
+
+  <div class="page-header">
+    <div class="container">
+      <h1>Find a <em>Lawyer</em></h1>
+      <p>Browse verified legal practitioners across Nigeria, filtered by speciality, location, and budget.</p>
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="lawyers-layout">
+
+      <!-- FILTERS -->
+      <aside class="filter-panel">
+        <h3>Filter Lawyers</h3>
+        <div class="filter-section">
+          <label>Speciality</label>
+          <div class="filter-chips">
+            <button class="chip active" data-filter="spec" data-value="all" onclick="filterLawyers(this,'spec')">All</button>
+            <button class="chip" data-filter="spec" data-value="Property" onclick="filterLawyers(this,'spec')">Property</button>
+            <button class="chip" data-filter="spec" data-value="Business" onclick="filterLawyers(this,'spec')">Business</button>
+            <button class="chip" data-filter="spec" data-value="Family" onclick="filterLawyers(this,'spec')">Family</button>
+            <button class="chip" data-filter="spec" data-value="Criminal" onclick="filterLawyers(this,'spec')">Criminal</button>
+            <button class="chip" data-filter="spec" data-value="Documents" onclick="filterLawyers(this,'spec')">Documents</button>
+          </div>
+        </div>
+        <div class="filter-section">
+          <label>Location</label>
+          <div class="filter-chips">
+            <button class="chip active" data-filter="loc" data-value="all" onclick="filterLawyers(this,'loc')">All</button>
+            <button class="chip" data-filter="loc" data-value="Lagos" onclick="filterLawyers(this,'loc')">Lagos</button>
+            <button class="chip" data-filter="loc" data-value="Abuja" onclick="filterLawyers(this,'loc')">Abuja</button>
+            <button class="chip" data-filter="loc" data-value="Port Harcourt" onclick="filterLawyers(this,'loc')">Port Harcourt</button>
+            <button class="chip" data-filter="loc" data-value="Enugu" onclick="filterLawyers(this,'loc')">Enugu</button>
+          </div>
+        </div>
+        <div class="filter-section">
+          <label>Availability</label>
+          <div class="filter-chips">
+            <button class="chip active" data-filter="avail" data-value="all" onclick="filterLawyers(this,'avail')">All</button>
+            <button class="chip" data-filter="avail" data-value="online" onclick="filterLawyers(this,'avail')">Online Now</button>
+            <button class="chip" data-filter="avail" data-value="today" onclick="filterLawyers(this,'avail')">Available Today</button>
+          </div>
+        </div>
+        <div class="filter-section">
+          <label>Min Rating</label>
+          <div class="filter-chips">
+            <button class="chip active" data-filter="rating" data-value="0" onclick="filterLawyers(this,'rating')">Any</button>
+            <button class="chip" data-filter="rating" data-value="4" onclick="filterLawyers(this,'rating')">4.0+</button>
+            <button class="chip" data-filter="rating" data-value="4.5" onclick="filterLawyers(this,'rating')">4.5+</button>
+          </div>
+        </div>
+        <button class="btn btn--outline btn--full" onclick="resetFilters()" style="margin-top:8px;">Reset Filters</button>
+      </aside>
+
+      <!-- LISTINGS -->
+      <main class="lawyers-main">
+        <div class="lawyers-top">
+          <div class="search-bar">
+            <input type="text" id="searchInput" placeholder="Search by name, speciality..." oninput="renderLawyers()" />
+          </div>
+          <div class="lawyers-count" id="lawyersCount">Showing 8 lawyers</div>
+        </div>
+        <div class="lawyers-grid" id="lawyersGrid"></div>
+      </main>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div class="footer__brand"><div class="footer__logo">JURIS</div><p>Legal help, on demand.<br/>Starting from Nigeria.</p></div>
+      <div class="footer__links">
+        <div class="footer__col"><h4>Product</h4><a href="intake.html">Get Legal Help</a><a href="lawyers.html">Find a Lawyer</a><a href="services.html">Services</a></div>
+        <div class="footer__col"><h4>Company</h4><a href="contact.html">About</a><a href="contact.html">Contact</a></div>
+        <div class="footer__col"><h4>Legal</h4><a href="#">Terms</a><a href="#">Privacy</a></div>
+      </div>
+    </div>
+    <div class="footer__bottom"><div class="container"><span>© 2025 JURIS Technologies Ltd.</span><span>Built by Yusuf Ayorinde Rilwan</span></div></div>
+  </footer>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="js/main.js"></script>
+  <script>
+    const LAWYERS = [
+      { id:1, name:'Amaka Chukwu', initials:'AC', color:'#c8f0e0', spec:'Property', location:'Lagos', rating:4.9, reviews:83, years:9, cases:142, price:12000, bio:'Specialist in property transactions, land disputes, and tenancy law across Lagos. Known for fast turnaround on title verifications and C of O processing.', tags:['Land Disputes','Title Deed','Tenancy','C of O'], avail:'online', badge:'Top Rated' },
+      { id:2, name:'Bola Okafor', initials:'BO', color:'#fde8d0', spec:'Property', location:'Abuja', rating:4.7, reviews:61, years:6, cases:98, price:9000, bio:'Based in Abuja. Handles property purchases, deed of assignment drafting, and landlord-tenant disputes for both individuals and real estate firms.', tags:['Deed of Assignment','Landlord Disputes','Property Purchase'], avail:'today', badge:'' },
+      { id:3, name:'Emeka Adeola', initials:'EA', color:'#e8e0ff', spec:'Business', location:'Lagos', rating:4.8, reviews:47, years:11, cases:203, price:15000, bio:'Corporate and commercial lawyer with extensive experience in startup law, CAC registration, shareholder agreements, and employment contracts.', tags:['CAC Registration','Startup Law','Contracts','Employment'], avail:'online', badge:'Verified Expert' },
+      { id:4, name:'Ngozi Williams', initials:'NW', color:'#fce8f3', spec:'Family', location:'Enugu', rating:4.6, reviews:39, years:8, cases:87, price:10000, bio:'Family law practitioner specialising in divorce proceedings, child custody arrangements, and succession planning. Handles sensitive cases with discretion.', tags:['Divorce','Child Custody','Wills','Succession'], avail:'today', badge:'' },
+      { id:5, name:'Segun Adeyemi', initials:'SA', color:'#e0f0ff', spec:'Criminal', location:'Lagos', rating:4.9, reviews:112, years:14, cases:310, price:25000, bio:'Senior criminal defence barrister with over a decade of courtroom experience. Handles police station representation, bail applications, and full court defence.', tags:['Police Station','Bail Application','Court Defence','Criminal Charges'], avail:'online', badge:'Senior Barrister' },
+      { id:6, name:'Chioma Eze', initials:'CE', color:'#fff3d0', spec:'Documents', location:'Port Harcourt', rating:4.5, reviews:28, years:4, cases:65, price:5000, bio:'Document specialist handling affidavits, statutory declarations, demand letters, legal notices, and agreement drafting for individuals and small businesses.', tags:['Affidavits','Demand Letters','Agreements','Legal Notices'], avail:'online', badge:'' },
+      { id:7, name:'Taiwo Babatunde', initials:'TB', color:'#d0f5e8', spec:'Business', location:'Lagos', rating:4.7, reviews:54, years:7, cases:119, price:13000, bio:'Focuses on SME legal needs — business registration, contract drafting, intellectual property basics, and debt recovery for small businesses.', tags:['SME Law','CAC','IP','Debt Recovery'], avail:'today', badge:'' },
+      { id:8, name:'Fatima Musa', initials:'FM', color:'#ffd5d5', spec:'Family', location:'Abuja', rating:4.8, reviews:36, years:9, cases:74, price:11000, bio:'Family and civil law expert based in Abuja. Handles divorce, adoption proceedings, wills and estate administration, and property inheritance disputes.', tags:['Adoption','Estate Administration','Divorce','Inheritance'], avail:'online', badge:'' },
+    ];
+
+    let activeFilters = { spec: 'all', loc: 'all', avail: 'all', rating: '0' };
+
+    function filterLawyers(el, type) {
+      document.querySelectorAll(`[data-filter="${type}"]`).forEach(b => b.classList.remove('active'));
+      el.classList.add('active');
+      activeFilters[type] = el.dataset.value;
+      renderLawyers();
+    }
+
+    function resetFilters() {
+      activeFilters = { spec:'all', loc:'all', avail:'all', rating:'0' };
+      document.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+      document.querySelectorAll('[data-value="all"]').forEach(c => c.classList.add('active'));
+      document.getElementById('searchInput').value = '';
+      renderLawyers();
+    }
+
+    function renderLawyers() {
+      const search = document.getElementById('searchInput').value.toLowerCase();
+      let filtered = LAWYERS.filter(l => {
+        if (activeFilters.spec !== 'all' && l.spec !== activeFilters.spec) return false;
+        if (activeFilters.loc !== 'all' && l.location !== activeFilters.loc) return false;
+        if (activeFilters.avail !== 'all' && l.avail !== activeFilters.avail) return false;
+        if (parseFloat(activeFilters.rating) > 0 && l.rating < parseFloat(activeFilters.rating)) return false;
+        if (search && !l.name.toLowerCase().includes(search) && !l.spec.toLowerCase().includes(search) && !l.tags.join(' ').toLowerCase().includes(search)) return false;
+        return true;
+      });
+
+      const grid = document.getElementById('lawyersGrid');
+      document.getElementById('lawyersCount').textContent = `Showing ${filtered.length} lawyer${filtered.length !== 1 ? 's' : ''}`;
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div class="no-results"><div style="font-size:40px">🔍</div><p>No lawyers match your filters.<br/>Try adjusting your search.</p><button class="btn btn--outline" onclick="resetFilters()" style="margin-top:16px;">Reset Filters</button></div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(l => `
+        <div class="lawyer-card fade-up visible">
+          <div class="lc__avatar" style="background:${l.color}">${l.initials}</div>
+          <div class="lc__body">
+            <div class="lc__top">
+              <div>
+                <div class="lc__name">${l.name} ${l.badge ? `<span class="badge badge--green" style="font-size:10px;vertical-align:middle">${l.badge}</span>` : ''}</div>
+                <div class="lc__spec">${l.spec} Law · ${l.location}</div>
+              </div>
+              <div style="text-align:right">
+                <div class="lc__price">₦${l.price.toLocaleString()} <small>/ session</small></div>
+              </div>
+            </div>
+            <div class="lc__meta">
+              <span class="lc__rating">★ ${l.rating} <span>(${l.reviews} reviews)</span></span>
+              <span class="lc__detail">📁 ${l.cases} cases</span>
+              <span class="lc__detail">⚖️ ${l.years} yrs experience</span>
+              <span class="badge ${l.avail === 'online' ? 'badge--green' : 'badge--gold'}">${l.avail === 'online' ? '● Online now' : 'Available today'}</span>
+            </div>
+            <p class="lc__bio">${l.bio}</p>
+            <div class="lc__tags">${l.tags.map(t => `<span class="lc__tag">${t}</span>`).join('')}</div>
+            <div class="lc__actions">
+              <a href="book.html?lawyer=${l.id}" class="btn btn--primary">Book Consultation</a>
+              <button class="btn btn--outline" onclick="showToast('Message sent to ${l.name}! They will respond within 2 hours.','success')">Message</button>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function showToast(msg, type) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.className = `toast toast--${type} show`;
+      setTimeout(() => t.classList.remove('show'), 3500);
+    }
+
+    renderLawyers();
+  </script>
+</body>
+</html>

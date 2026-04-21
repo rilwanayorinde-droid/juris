@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Create Account — JURIS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,300&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    body { background: var(--cream); min-height: 100vh; display: flex; flex-direction: column; }
+    .auth-wrap { flex: 1; display: flex; align-items: center; justify-content: center; padding: 100px 24px 60px; }
+    .auth-card { background: white; border-radius: var(--radius-lg); border: 1px solid var(--border); padding: 48px; width: 100%; max-width: 480px; box-shadow: var(--shadow-md); }
+    .auth-logo { font-family: var(--font-display); font-size: 22px; font-weight: 700; color: var(--ink); margin-bottom: 32px; display: block; }
+    .auth-card h1 { font-family: var(--font-display); font-size: 28px; font-weight: 600; letter-spacing: -0.5px; margin-bottom: 6px; }
+    .auth-card h1 em { color: var(--gold); }
+    .auth-card > p { color: var(--ink-muted); font-size: 15px; margin-bottom: 28px; }
+    .auth-type { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 28px; }
+    .auth-type-btn { border: 1.5px solid var(--border); border-radius: var(--radius-sm); padding: 14px; text-align: center; cursor: pointer; transition: all 0.2s; background: white; }
+    .auth-type-btn:hover { border-color: var(--ink); }
+    .auth-type-btn.selected { border-color: var(--ink); background: var(--cream); }
+    .auth-type-btn .t-icon { font-size: 24px; margin-bottom: 6px; }
+    .auth-type-btn .t-label { font-size: 14px; font-weight: 500; }
+    .auth-type-btn .t-sub { font-size: 12px; color: var(--ink-muted); }
+    .divider { display: flex; align-items: center; gap: 12px; margin: 20px 0; }
+    .divider::before, .divider::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+    .divider span { font-size: 13px; color: var(--ink-muted); }
+    .auth-footer { text-align: center; margin-top: 20px; font-size: 14px; color: var(--ink-muted); }
+    .auth-footer a { color: var(--ink); font-weight: 500; text-decoration: underline; }
+  </style>
+</head>
+<body>
+
+  <nav class="nav">
+    <div class="nav__inner">
+      <a href="index.html" class="nav__logo">JURIS</a>
+      <div class="nav__actions">
+        <a href="login.html" class="btn btn--ghost">Log In</a>
+      </div>
+    </div>
+  </nav>
+
+  <div class="auth-wrap">
+    <div class="auth-card">
+      <a href="index.html" class="auth-logo">JURIS</a>
+      <h1>Create your <em>account</em></h1>
+      <p>Join JURIS to access verified lawyers across Nigeria.</p>
+
+      <div class="auth-type">
+        <button class="auth-type-btn selected" id="typeUser" onclick="selectType('user')">
+          <div class="t-icon">👤</div>
+          <div class="t-label">I need legal help</div>
+          <div class="t-sub">User account</div>
+        </button>
+        <button class="auth-type-btn" id="typeLawyer" onclick="selectType('lawyer')">
+          <div class="t-icon">⚖️</div>
+          <div class="t-label">I am a lawyer</div>
+          <div class="t-sub">Professional account</div>
+        </button>
+      </div>
+
+      <form onsubmit="handleSignup(event)">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
+          <div class="form-group">
+            <label class="form-label">First Name *</label>
+            <input type="text" class="form-input" id="firstName" placeholder="Chidi" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Last Name *</label>
+            <input type="text" class="form-input" id="lastName" placeholder="Okeke" required />
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Email Address *</label>
+          <input type="email" class="form-input" id="signupEmail" placeholder="chidi@email.com" required />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Phone Number *</label>
+          <input type="tel" class="form-input" id="signupPhone" placeholder="08012345678" required />
+        </div>
+        <div class="form-group" id="stateGroup">
+          <label class="form-label">State</label>
+          <select class="form-input" id="signupState">
+            <option value="">Select your state</option>
+            <option>Lagos</option><option>Abuja (FCT)</option><option>Rivers</option><option>Kano</option><option>Ogun</option><option>Enugu</option><option>Delta</option><option>Anambra</option><option>Other</option>
+          </select>
+        </div>
+        <div class="form-group" id="scnGroup" style="display:none">
+          <label class="form-label">Supreme Court Number (SCN) *</label>
+          <input type="text" class="form-input" id="scn" placeholder="e.g. SC/2018/12345" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Password *</label>
+          <input type="password" class="form-input" id="signupPassword" placeholder="Minimum 8 characters" required minlength="8" />
+        </div>
+        <button type="submit" class="btn btn--primary btn--full btn--lg" style="margin-top:8px">Create Account →</button>
+      </form>
+
+      <div class="auth-footer">
+        Already have an account? <a href="login.html">Log in</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+  <script src="js/main.js"></script>
+  <script>
+    let accountType = 'user';
+    function selectType(t) {
+      accountType = t;
+      document.getElementById('typeUser').classList.toggle('selected', t === 'user');
+      document.getElementById('typeLawyer').classList.toggle('selected', t === 'lawyer');
+      document.getElementById('scnGroup').style.display = t === 'lawyer' ? 'block' : 'none';
+      document.getElementById('stateGroup').style.display = t === 'user' ? 'block' : 'none';
+    }
+    function handleSignup(e) {
+      e.preventDefault();
+      const t = document.getElementById('toast');
+      t.textContent = '🎉 Account created! Redirecting...';
+      t.className = 'toast toast--success show';
+      setTimeout(() => { window.location.href = 'lawyers.html'; }, 1800);
+    }
+  </script>
+</body>
+</html>

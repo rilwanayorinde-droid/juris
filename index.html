@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JURIS — Legal Help, On Demand</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,600;0,9..144,700;1,9..144,300&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/home.css" />
+</head>
+<body>
+
+  <nav class="nav" id="navbar">
+    <div class="nav__inner">
+      <a href="index.html" class="nav__logo">JURIS</a>
+      <ul class="nav__links">
+        <li><a href="#how">How it Works</a></li>
+        <li><a href="lawyers.html">Find a Lawyer</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+      <div class="nav__actions">
+        <a href="login.html" class="btn btn--ghost">Log In</a>
+        <a href="signup.html" class="btn btn--primary">Get Started</a>
+      </div>
+      <button class="nav__burger" id="burgerBtn"><span></span><span></span><span></span></button>
+    </div>
+    <div class="nav__mobile" id="mobileMenu">
+      <a href="#how">How it Works</a>
+      <a href="lawyers.html">Find a Lawyer</a>
+      <a href="services.html">Services</a>
+      <a href="contact.html">Contact</a>
+      <a href="signup.html" class="btn btn--primary" style="margin-top:8px;">Get Started Free</a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero__bg-text">LAW</div>
+    <div class="container hero__inner">
+      <div class="hero__content">
+        <div class="hero__badge">🇳🇬 Nigeria's First Legal-Matching Platform</div>
+        <h1 class="hero__heading">Your legal <em>problem,</em><br/>solved — on demand.</h1>
+        <p class="hero__sub">Describe your issue. Get matched with a verified lawyer in minutes. Start online, attend physically only when truly necessary.</p>
+        <div class="hero__cta">
+          <a href="intake.html" class="btn btn--primary btn--lg">Describe My Issue →</a>
+          <a href="lawyers.html" class="btn btn--outline btn--lg">Browse Lawyers</a>
+        </div>
+        <div class="hero__stats">
+          <div class="stat"><span class="stat__num">500+</span><span class="stat__label">Verified Lawyers</span></div>
+          <div class="stat__divider"></div>
+          <div class="stat"><span class="stat__num">12min</span><span class="stat__label">Avg Match Time</span></div>
+          <div class="stat__divider"></div>
+          <div class="stat"><span class="stat__num">4.8★</span><span class="stat__label">User Rating</span></div>
+        </div>
+      </div>
+      <div class="hero__mockup">
+        <div class="phone">
+          <div class="phone__screen">
+            <div class="phone__bar"><span class="phone__dot"></span><span style="font-size:11px;font-weight:600;color:#1a1a2e">JURIS</span><span class="phone__dot" style="opacity:0"></span></div>
+            <div class="phone__greeting">Good morning, Chidi 👋</div>
+            <p style="font-size:11px;color:#666;margin:0 0 12px;">What legal issue are you facing?</p>
+            <div class="phone__cats">
+              <div class="cat-chip cat-chip--active">🏠 Property</div>
+              <div class="cat-chip">💼 Business</div>
+              <div class="cat-chip">📄 Documents</div>
+              <div class="cat-chip">👨‍👩‍👧 Family</div>
+            </div>
+            <div class="phone__match-label">Top Matches</div>
+            <div class="phone__lawyer-card">
+              <div class="lawyer-avatar" style="background:#c8f0e0">AC</div>
+              <div class="lawyer-info"><div class="lawyer-name">Amaka Chukwu</div><div class="lawyer-meta">Property Law · 9 yrs</div><div class="lawyer-stars">★★★★★ 4.9</div></div>
+              <div class="lawyer-cta">Chat</div>
+            </div>
+            <div class="phone__lawyer-card">
+              <div class="lawyer-avatar" style="background:#fde8d0">BO</div>
+              <div class="lawyer-info"><div class="lawyer-name">Bola Okafor</div><div class="lawyer-meta">Property Law · 6 yrs</div><div class="lawyer-stars">★★★★☆ 4.7</div></div>
+              <div class="lawyer-cta">Chat</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TRUST BAR -->
+  <div class="trust-bar">
+    <div class="container trust-bar__inner">
+      <span>Trusted by individuals and SMEs across Nigeria</span>
+      <div class="trust-logos">
+        <span>NBA Verified</span><span class="sep">·</span>
+        <span>SSL Secured</span><span class="sep">·</span>
+        <span>Escrow Payments</span><span class="sep">·</span>
+        <span>NCC Compliant</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- HOW IT WORKS -->
+  <section class="section" id="how">
+    <div class="container">
+      <div class="section__head">
+        <span class="section__tag">The Process</span>
+        <h2 class="section__title">From problem to <em>solution</em> in four steps</h2>
+        <p class="section__sub">Like Uber — but for legal help. No law degree required to get started.</p>
+      </div>
+      <div class="steps">
+        <div class="step fade-up">
+          <div class="step__num">01</div>
+          <div class="step__icon">📝</div>
+          <h3 class="step__title">Describe your issue</h3>
+          <p class="step__desc">Answer a few guided questions. Our smart intake system figures out what type of legal help you need — no jargon required.</p>
+          <a href="intake.html" class="step__link">Start here →</a>
+        </div>
+        <div class="step__arrow">→</div>
+        <div class="step fade-up" style="transition-delay:100ms">
+          <div class="step__num">02</div>
+          <div class="step__icon">⚖️</div>
+          <h3 class="step__title">Get matched instantly</h3>
+          <p class="step__desc">We match you with verified lawyers who specialise in your exact case type, sorted by rating, price, and response time.</p>
+          <a href="lawyers.html" class="step__link">See lawyers →</a>
+        </div>
+        <div class="step__arrow">→</div>
+        <div class="step fade-up" style="transition-delay:200ms">
+          <div class="step__num">03</div>
+          <div class="step__icon">💬</div>
+          <h3 class="step__title">Start online</h3>
+          <p class="step__desc">Chat, share documents, and complete processes digitally. Many cases are resolved without a single office visit.</p>
+        </div>
+        <div class="step__arrow">→</div>
+        <div class="step fade-up" style="transition-delay:300ms">
+          <div class="step__num">04</div>
+          <div class="step__icon">📅</div>
+          <h3 class="step__title">Attend only if needed</h3>
+          <p class="step__desc">When physical presence is truly required, book a slot. Your lawyer tells you exactly what to bring and when to show up.</p>
+          <a href="book.html" class="step__link">Book appointment →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES PREVIEW -->
+  <section class="section section--dark">
+    <div class="container">
+      <div class="section__head">
+        <span class="section__tag">Legal Categories</span>
+        <h2 class="section__title section__title--light">Whatever the issue,<br/><em>we have a lawyer for it</em></h2>
+      </div>
+      <div class="services-grid">
+        <a href="services.html" class="service-card fade-up"><div class="service-card__icon">🏠</div><h3>Property & Land</h3><p>Title verification, tenancy disputes, deed of assignment, C of O processing.</p><span class="service-card__from">From ₦5,000</span></a>
+        <a href="services.html" class="service-card service-card--accent fade-up" style="transition-delay:80ms"><div class="service-card__icon">💼</div><h3>Business & Corporate</h3><p>CAC registration, contracts, shareholder agreements, employment disputes.</p><span class="service-card__from">From ₦8,000</span></a>
+        <a href="services.html" class="service-card fade-up" style="transition-delay:160ms"><div class="service-card__icon">👨‍👩‍👧</div><h3>Family Law</h3><p>Divorce, child custody, adoption, wills & estates, domestic issues.</p><span class="service-card__from">From ₦10,000</span></a>
+        <a href="services.html" class="service-card fade-up" style="transition-delay:240ms"><div class="service-card__icon">🔒</div><h3>Criminal Defence</h3><p>Police station representation, bail applications, charges & prosecution.</p><span class="service-card__from">From ₦20,000</span></a>
+        <a href="services.html" class="service-card fade-up" style="transition-delay:320ms"><div class="service-card__icon">📄</div><h3>Document Drafting</h3><p>Affidavits, agreements, statutory declarations, legal notices, demand letters.</p><span class="service-card__from">From ₦3,000</span></a>
+        <a href="services.html" class="service-card fade-up" style="transition-delay:400ms"><div class="service-card__icon">🤝</div><h3>Debt & Disputes</h3><p>Debt recovery, breach of contract, mediation & arbitration, court representation.</p><span class="service-card__from">From ₦15,000</span></a>
+      </div>
+      <div style="text-align:center;margin-top:48px;"><a href="services.html" class="btn btn--outline" style="border-color:rgba(255,255,255,0.3);color:white;">View All Services →</a></div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta-banner">
+    <div class="container cta-banner__inner">
+      <div><h2>Legal help shouldn't be a privilege.</h2><p>Join thousands of Nigerians who've already resolved their legal issues with JURIS.</p></div>
+      <div class="cta-banner__actions">
+        <a href="signup.html" class="btn btn--white btn--lg">Get Started Free</a>
+        <p style="font-size:13px;color:rgba(255,255,255,0.55);margin-top:10px;">No account needed to browse lawyers.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div class="footer__brand">
+        <div class="footer__logo">JURIS</div>
+        <p>Legal help, on demand.<br/>Starting from Nigeria. Built for Africa.</p>
+        <div class="footer__social"><a href="#">𝕏</a><a href="#">in</a><a href="#">ig</a></div>
+      </div>
+      <div class="footer__links">
+        <div class="footer__col"><h4>Product</h4><a href="intake.html">Get Legal Help</a><a href="lawyers.html">Find a Lawyer</a><a href="services.html">Services</a><a href="book.html">Book Appointment</a></div>
+        <div class="footer__col"><h4>Company</h4><a href="contact.html">About JURIS</a><a href="contact.html">Contact Us</a><a href="#">For Lawyers</a><a href="#">Blog</a></div>
+        <div class="footer__col"><h4>Legal</h4><a href="#">Terms of Service</a><a href="#">Privacy Policy</a><a href="#">Cookie Policy</a></div>
+      </div>
+    </div>
+    <div class="footer__bottom"><div class="container"><span>© 2025 JURIS Technologies Ltd.</span><span>Built by Yusuf Ayorinde Rilwan</span></div></div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

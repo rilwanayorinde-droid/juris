@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact — JURIS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,300&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    .contact-grid { display: grid; grid-template-columns: 1fr 1.4fr; gap: 60px; padding: 60px 0 100px; align-items: start; }
+    .contact-info h2 { font-family: var(--font-display); font-size: 36px; font-weight: 600; letter-spacing: -0.5px; margin-bottom: 14px; }
+    .contact-info h2 em { color: var(--gold); }
+    .contact-info p { color: var(--ink-muted); font-size: 16px; margin-bottom: 36px; line-height: 1.7; }
+    .contact-item { display: flex; gap: 16px; margin-bottom: 24px; }
+    .contact-item__icon { width: 44px; height: 44px; border-radius: 50%; background: var(--cream); display: flex; align-items: center; justify-content: center; font-size: 20px; flex-shrink: 0; }
+    .contact-item__label { font-size: 12px; color: var(--ink-muted); text-transform: uppercase; letter-spacing: 0.8px; font-weight: 600; margin-bottom: 4px; }
+    .contact-item__value { font-size: 15px; font-weight: 500; }
+    .contact-form { background: white; border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 40px; box-shadow: var(--shadow-sm); }
+    .contact-form h3 { font-family: var(--font-display); font-size: 22px; font-weight: 600; margin-bottom: 24px; }
+    @media (max-width: 760px) {
+      .contact-grid { grid-template-columns: 1fr; gap: 40px; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="nav" id="navbar">
+    <div class="nav__inner">
+      <a href="index.html" class="nav__logo">JURIS</a>
+      <ul class="nav__links">
+        <li><a href="intake.html">Get Help</a></li>
+        <li><a href="lawyers.html">Find a Lawyer</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="contact.html" class="active">Contact</a></li>
+      </ul>
+      <div class="nav__actions">
+        <a href="login.html" class="btn btn--ghost">Log In</a>
+        <a href="signup.html" class="btn btn--primary">Get Started</a>
+      </div>
+      <button class="nav__burger" id="burgerBtn"><span></span><span></span><span></span></button>
+    </div>
+    <div class="nav__mobile" id="mobileMenu">
+      <a href="intake.html">Get Help</a><a href="lawyers.html">Find a Lawyer</a><a href="contact.html">Contact</a>
+    </div>
+  </nav>
+
+  <div class="page-header">
+    <div class="container">
+      <h1>Get in <em>Touch</em></h1>
+      <p>Have a question? Want to partner with us? We're here to help.</p>
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="contact-grid">
+      <div class="contact-info">
+        <h2>We're here <em>for you</em></h2>
+        <p>Whether you're a user looking for legal help, a lawyer wanting to join the platform, or a business interested in partnership — reach out and we'll respond within 24 hours.</p>
+        <div class="contact-item">
+          <div class="contact-item__icon">📧</div>
+          <div><div class="contact-item__label">Email</div><div class="contact-item__value">hello@juris.ng</div></div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-item__icon">📞</div>
+          <div><div class="contact-item__label">Phone / WhatsApp</div><div class="contact-item__value">+234 800 JURIS NG</div></div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-item__icon">📍</div>
+          <div><div class="contact-item__label">Office</div><div class="contact-item__value">Victoria Island, Lagos, Nigeria</div></div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-item__icon">🕐</div>
+          <div><div class="contact-item__label">Support Hours</div><div class="contact-item__value">Mon–Fri, 8am – 6pm WAT</div></div>
+        </div>
+      </div>
+
+      <div class="contact-form">
+        <h3>Send us a message</h3>
+        <form onsubmit="handleContact(event)">
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
+            <div class="form-group">
+              <label class="form-label">First Name *</label>
+              <input type="text" class="form-input" placeholder="Chidi" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Last Name *</label>
+              <input type="text" class="form-input" placeholder="Okeke" required />
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Email *</label>
+            <input type="email" class="form-input" placeholder="chidi@email.com" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Subject *</label>
+            <select class="form-input" required>
+              <option value="">Select a topic</option>
+              <option>I need legal help</option>
+              <option>I want to join as a lawyer</option>
+              <option>Business / partnership inquiry</option>
+              <option>Technical issue / bug</option>
+              <option>General question</option>
+              <option>Media / press inquiry</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Message *</label>
+            <textarea class="form-input" rows="5" placeholder="Tell us how we can help..." required></textarea>
+          </div>
+          <button type="submit" class="btn btn--primary btn--full btn--lg">Send Message →</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div class="footer__brand"><div class="footer__logo">JURIS</div><p>Legal help, on demand.</p></div>
+      <div class="footer__links">
+        <div class="footer__col"><h4>Product</h4><a href="intake.html">Get Help</a><a href="lawyers.html">Find a Lawyer</a></div>
+        <div class="footer__col"><h4>Company</h4><a href="contact.html">About</a><a href="contact.html">Contact</a></div>
+        <div class="footer__col"><h4>Legal</h4><a href="#">Terms</a><a href="#">Privacy</a></div>
+      </div>
+    </div>
+    <div class="footer__bottom"><div class="container"><span>© 2025 JURIS Technologies Ltd.</span><span>Built by Yusuf Ayorinde Rilwan</span></div></div>
+  </footer>
+
+  <div class="toast" id="toast"></div>
+  <script src="js/main.js"></script>
+  <script>
+    function handleContact(e) {
+      e.preventDefault();
+      const t = document.getElementById('toast');
+      t.textContent = '✅ Message sent! We\'ll respond within 24 hours.';
+      t.className = 'toast toast--success show';
+      e.target.reset();
+      setTimeout(() => t.classList.remove('show'), 4000);
+    }
+  </script>
+</body>
+</html>
